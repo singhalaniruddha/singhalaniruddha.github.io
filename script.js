@@ -156,6 +156,54 @@ const vizCounterObserver = new IntersectionObserver((entries, obs) => {
 
 vizCounters.forEach(el => vizCounterObserver.observe(el));
 
+// Count-up for stat numbers that are just authored as plain text (case-study
+// hero stats, result-grid stats, homepage case-teaser stats). Parses the
+// first number out of the string and animates 0 -> that number, leaving any
+// surrounding text (%, ~, +, pp, "weeks", arrows, etc.) untouched as a
+// static prefix/suffix. Falls back to a no-op (text stays as authored) if
+// the string has no leading number to count, e.g. "Live A/B".
+const animateGenericStat = (el) => {
+  const original = el.textContent.trim();
+  const match = original.match(/^(\D*)(\d[\d,]*(?:\.\d+)?)([\s\S]*)$/);
+  if (!match) return;
+  const [, prefix, numStr, suffix] = match;
+  const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
+  const target = parseFloat(numStr.replace(/,/g, ''));
+  const duration = 1200;
+  const start = performance.now();
+  const step = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const val = target * eased;
+    const formatted = decimals > 0
+      ? val.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+      : Math.round(val).toLocaleString('en-US');
+    el.textContent = prefix + formatted + suffix;
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    } else {
+      el.textContent = original;
+    }
+  };
+  el.textContent = prefix + (decimals > 0 ? (0).toFixed(decimals) : '0') + suffix;
+  requestAnimationFrame(step);
+};
+
+const genericStatEls = document.querySelectorAll(
+  '.case-hero-stat span, .case-result-grid .case-stat span, .case-teaser-stat span'
+);
+
+const genericStatObserver = new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateGenericStat(entry.target);
+      obs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.4 });
+
+genericStatEls.forEach(el => genericStatObserver.observe(el));
+
 // Generic fade-up reveal for section headers, cards and timeline entries
 const revealEls = document.querySelectorAll('.reveal');
 const revealObserver = new IntersectionObserver((entries, obs) => {
