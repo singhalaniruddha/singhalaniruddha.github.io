@@ -52,6 +52,7 @@
   </section>
 
   <section class="case-hero">
+    <div class="case-hero-blob" style="--blob:#1c8c6b" aria-hidden="true"></div>
     <div class="wrap">
       <p class="case-tag">Product Analytics &middot; PayTM Payments Bank</p>
       <h1>Finding the Retention Lever No Dashboard Was Showing</h1>
@@ -75,41 +76,53 @@
 
   <section class="case-body-section">
     <div class="wrap">
-      <h2>The challenge</h2>
+      <h2 class="reveal">The challenge</h2>
       <p class="case-lead">Retention dashboards showed the shape of the problem &mdash; a drop in D90 retention &mdash; but not the cause. App engagement metrics looked healthy on the surface: sessions, screen views and feature adoption were all within normal range. Something upstream of those metrics was quietly pushing users out before they became long-term active users, and no existing report was built to catch it.</p>
     </div>
   </section>
 
   <section class="case-body-section alt">
     <div class="wrap">
-      <h2>The approach</h2>
-      <p class="case-lead">Leading the Central Insights Team, I treated this as a journey-mapping problem rather than a dashboard problem.</p>
-      <dl class="case-body">
-        <dt>Cross-functional diagnosis</dt>
-        <dd>Ran a cohort-by-cohort teardown of the UPI linking journey rather than the aggregate retention curve, to find where specific segments diverged from the norm.</dd>
-        <dt>Root-cause isolation</dt>
-        <dd>Traced the divergence to a mapping step in the UPI journey where a specific bank-partner combination had a materially higher failure rate than others.</dd>
-        <dt>The pitch</dt>
-        <dd>Packaged the finding as the &lsquo;UPI Mapper Initiative&rsquo; &mdash; a proposal with affected user volume, the retention cost of doing nothing, and a scoped fix &mdash; rather than a generic &ldquo;retention is down&rdquo; deck.</dd>
-      </dl>
-      <svg class="viz-line-chart" data-viz viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
-        <line class="viz-gridline" x1="0" y1="140" x2="400" y2="140"/>
-        <path class="viz-path viz-path-muted" d="M0,18 C60,45 130,80 200,100 C260,112 330,122 400,130"/>
-        <path class="viz-path viz-path-accent" d="M0,18 C60,45 130,80 200,100 C260,108 330,114 400,118"/>
-        <circle class="viz-dot viz-dot-muted" cx="400" cy="130" r="5"/>
-        <circle class="viz-dot" cx="400" cy="118" r="5"/>
-      </svg>
-      <div class="viz-legend">
-        <span><span class="viz-legend-swatch" style="color:var(--accent)"></span>After the fix</span>
-        <span><span class="viz-legend-swatch" style="color:var(--ink-soft)"></span>Before the fix</span>
+      <h2 class="reveal">The approach</h2>
+      <div class="split-layout">
+        <div class="split-text">
+          <p class="case-lead">Leading the Central Insights Team, I treated this as a journey-mapping problem rather than a dashboard problem.</p>
+          <dl class="case-body">
+            <dt>Cross-functional diagnosis</dt>
+            <dd>Ran a cohort-by-cohort teardown of the UPI linking journey rather than the aggregate retention curve, to find where specific segments diverged from the norm.</dd>
+            <dt>Root-cause isolation</dt>
+            <dd>Traced the divergence to a mapping step in the UPI journey where a specific bank-partner combination had a materially higher failure rate than others.</dd>
+            <dt>The pitch</dt>
+            <dd>Packaged the finding as the &lsquo;UPI Mapper Initiative&rsquo; &mdash; a proposal with affected user volume, the retention cost of doing nothing, and a scoped fix &mdash; rather than a generic &ldquo;retention is down&rdquo; deck.</dd>
+          </dl>
+        </div>
+        <div class="split-visual">
+          <svg class="viz-line-chart" data-viz viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+            <text class="viz-chart-title" x="0" y="14">D90 Retention Curve</text>
+            <line class="viz-gridline" x1="0" y1="140" x2="400" y2="140"/>
+            <path class="viz-path viz-path-muted" d="M0,26 C60,50 130,80 200,100 C260,112 330,122 400,130"/>
+            <path class="viz-path viz-path-accent" d="M0,26 C60,50 130,80 200,100 C260,108 330,114 400,118"/>
+            <circle class="viz-dot viz-dot-muted" cx="400" cy="130" r="5"/>
+            <circle class="viz-dot" cx="400" cy="118" r="5"/>
+            <text class="viz-dot-label" x="380" y="122" text-anchor="end">45.5%</text>
+            <text class="viz-dot-label viz-dot-label-muted" x="380" y="134" text-anchor="end">41.2%</text>
+            <text class="viz-axis-label" x="4" y="153" text-anchor="start">D1</text>
+            <text class="viz-axis-label" x="200" y="153" text-anchor="middle">D30</text>
+            <text class="viz-axis-label" x="396" y="153" text-anchor="end">D90</text>
+          </svg>
+          <div class="viz-legend">
+            <span><span class="viz-legend-swatch" style="color:var(--accent)"></span>After the fix</span>
+            <span><span class="viz-legend-swatch" style="color:var(--ink-soft)"></span>Before the fix</span>
+          </div>
+          <p class="viz-caption">Affected cohort, D1 through D90</p>
+        </div>
       </div>
-      <p class="viz-caption">Retention curve from D1 to D90, affected cohort</p>
     </div>
   </section>
 
   <section class="case-body-section">
     <div class="wrap">
-      <h2>The result</h2>
+      <h2 class="reveal">The result</h2>
       <div class="case-result-grid">
         <div class="case-stat"><span>+4.3%</span><p>improvement in D90 retention</p></div>
         <div class="case-stat"><span>2 weeks</span><p>from first presentation to leadership sign-off</p></div>
@@ -120,7 +133,7 @@
 
   <section class="case-body-section alt">
     <div class="wrap">
-      <h2>Why the aggregate curve hid the answer</h2>
+      <h2 class="reveal">Why the aggregate curve hid the answer</h2>
       <p class="case-lead">If I&rsquo;d kept looking at the blended D90 curve, I&rsquo;d never have found it &mdash; the affected segment was a small enough share of total users that it barely moved the aggregate number. Splitting by acquisition cohort and bank-partner combination is what surfaced it. The lesson stuck: when an aggregate metric looks stable but &ldquo;feels&rdquo; wrong, the fix is almost never a better dashboard &mdash; it&rsquo;s a narrower slice.</p>
       <div class="pills">
         <span class="pill">Product Analytics</span><span class="pill">Cohort Analysis</span><span class="pill">SQL</span><span class="pill">Stakeholder Management</span>

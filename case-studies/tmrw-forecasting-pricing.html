@@ -52,6 +52,7 @@
   </section>
 
   <section class="case-hero">
+    <div class="case-hero-blob" style="--blob:#2b3a67" aria-hidden="true"></div>
     <div class="wrap">
       <p class="case-tag">Forecasting &amp; Pricing &middot; TMRW</p>
       <h1>Cutting Inventory Risk While Growing Revenue, at the Same Time</h1>
@@ -75,40 +76,46 @@
 
   <section class="case-body-section">
     <div class="wrap">
-      <h2>The challenge</h2>
+      <h2 class="reveal">The challenge</h2>
       <p class="case-lead">Merchandising forecast demand with a single ARIMA model per category, refreshed monthly. Pricing ran a separate set of manual markdown rules on a different cadence entirely. Neither team could see what the other was assuming, so a forecast miss in one place became a pricing scramble in the other &mdash; and working capital sat in the wrong SKUs while it happened.</p>
     </div>
   </section>
 
   <section class="case-body-section alt">
     <div class="wrap">
-      <h2>The approach</h2>
-      <p class="case-lead">Rather than patch either system in isolation, I rebuilt them as one pipeline with a shared source of truth for demand.</p>
-      <dl class="case-body">
-        <dt>Ensemble forecasting</dt>
-        <dd>Replaced the single ARIMA model with a stack blending ARIMA, TimesFM and a gradient-boosted ensemble, run at SKU-store granularity and refreshed nightly.</dd>
-        <dt>Multi-objective pricing</dt>
-        <dd>Fed those forecasts directly into a multivariate pricing engine that optimized revenue and gross margin jointly, re-solving twice weekly instead of on ad hoc markdown cycles.</dd>
-        <dt>Shared guardrails</dt>
-        <dd>Gave both teams the same constraint set &mdash; margin floor, inventory age, competitor price bands &mdash; so pricing decisions and inventory decisions stopped contradicting each other.</dd>
-      </dl>
-      <div class="viz-bars" data-viz aria-hidden="true">
-        <div class="viz-bar" style="--h:100%; --d:0s"></div>
-        <div class="viz-bar" style="--h:96%; --d:0.06s"></div>
-        <div class="viz-bar" style="--h:92%; --d:0.12s"></div>
-        <div class="viz-bar" style="--h:90%; --d:0.18s"></div>
-        <div class="viz-bar" style="--h:89%; --d:0.24s"></div>
-        <div class="viz-bar" style="--h:87%; --d:0.3s"></div>
-        <div class="viz-bar" style="--h:88%; --d:0.36s"></div>
-        <div class="viz-bar viz-accent" style="--h:85%; --d:0.42s"></div>
+      <h2 class="reveal">The approach</h2>
+      <div class="split-layout">
+        <div class="split-text">
+          <p class="case-lead">Rather than patch either system in isolation, I rebuilt them as one pipeline with a shared source of truth for demand.</p>
+          <dl class="case-body">
+            <dt>Ensemble forecasting</dt>
+            <dd>Replaced the single ARIMA model with a stack blending ARIMA, TimesFM and a gradient-boosted ensemble, run at SKU-store granularity and refreshed nightly.</dd>
+            <dt>Multi-objective pricing</dt>
+            <dd>Fed those forecasts directly into a multivariate pricing engine that optimized revenue and gross margin jointly, re-solving twice weekly instead of on ad hoc markdown cycles.</dd>
+            <dt>Shared guardrails</dt>
+            <dd>Gave both teams the same constraint set &mdash; margin floor, inventory age, competitor price bands &mdash; so pricing decisions and inventory decisions stopped contradicting each other.</dd>
+          </dl>
+        </div>
+        <div class="split-visual">
+          <div class="viz-bars" data-viz aria-hidden="true">
+            <div class="viz-bar-col"><span class="viz-bar-val">100</span><div class="viz-bar" style="--h:100%; --d:0s"></div><span class="viz-bar-lbl">W1</span></div>
+            <div class="viz-bar-col"><span class="viz-bar-val">96</span><div class="viz-bar" style="--h:96%; --d:0.06s"></div><span class="viz-bar-lbl">W2</span></div>
+            <div class="viz-bar-col"><span class="viz-bar-val">92</span><div class="viz-bar" style="--h:92%; --d:0.12s"></div><span class="viz-bar-lbl">W3</span></div>
+            <div class="viz-bar-col"><span class="viz-bar-val">90</span><div class="viz-bar" style="--h:90%; --d:0.18s"></div><span class="viz-bar-lbl">W4</span></div>
+            <div class="viz-bar-col"><span class="viz-bar-val">89</span><div class="viz-bar" style="--h:89%; --d:0.24s"></div><span class="viz-bar-lbl">W5</span></div>
+            <div class="viz-bar-col"><span class="viz-bar-val">87</span><div class="viz-bar" style="--h:87%; --d:0.3s"></div><span class="viz-bar-lbl">W6</span></div>
+            <div class="viz-bar-col"><span class="viz-bar-val">88</span><div class="viz-bar" style="--h:88%; --d:0.36s"></div><span class="viz-bar-lbl">W7</span></div>
+            <div class="viz-bar-col"><span class="viz-bar-val">85</span><div class="viz-bar viz-accent" style="--h:85%; --d:0.42s"></div><span class="viz-bar-lbl">W8</span></div>
+          </div>
+          <p class="viz-caption">Stock on Hand index by week (100 = pre-rollout baseline)</p>
+        </div>
       </div>
-      <p class="viz-caption">Stock on Hand index by week, 8 weeks after rollout (100 = pre-rollout baseline)</p>
     </div>
   </section>
 
   <section class="case-body-section">
     <div class="wrap">
-      <h2>The result</h2>
+      <h2 class="reveal">The result</h2>
       <div class="case-result-grid">
         <div class="case-stat"><span>15%</span><p>reduction in Stock on Hand</p></div>
         <div class="case-stat"><span>7%</span><p>increase in revenue</p></div>
@@ -119,7 +126,7 @@
 
   <section class="case-body-section alt">
     <div class="wrap">
-      <h2>Why shared guardrails mattered more than shared models</h2>
+      <h2 class="reveal">Why shared guardrails mattered more than shared models</h2>
       <p class="case-lead">The forecasting upgrade got the attention, but the bigger unlock was forcing merchandising and pricing to agree on the same constraints before either model ran. Once both teams were optimizing against the same margin floor, a lot of the friction in weekly planning meetings just stopped being a data problem.</p>
       <div class="pills">
         <span class="pill">ARIMA</span><span class="pill">TimesFM</span><span class="pill">Ensemble Modeling</span><span class="pill">Dynamic Pricing</span><span class="pill">Python</span><span class="pill">Airflow</span>

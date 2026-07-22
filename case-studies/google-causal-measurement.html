@@ -52,6 +52,7 @@
   </section>
 
   <section class="case-hero">
+    <div class="case-hero-blob" style="--blob:#c1440e" aria-hidden="true"></div>
     <div class="wrap">
       <p class="case-tag">Causal Inference &middot; Google</p>
       <h1>Proving a Measurement Feature Actually Moved Revenue</h1>
@@ -75,42 +76,54 @@
 
   <section class="case-body-section">
     <div class="wrap">
-      <h2>The challenge</h2>
+      <h2 class="reveal">The challenge</h2>
       <p class="case-lead">When Campaign Manager 360 shipped a new measurement capability, product leadership could see exactly which advertisers had turned it on &mdash; but adoption isn&rsquo;t causation. Advertisers who adopt new measurement tooling early tend to be larger, more sophisticated, and already growing faster than the median account. Before anyone could point to the feature as a reason to invest further, we needed a defensible answer to one question: was the feature itself moving revenue, or were we just watching our best advertisers get better anyway?</p>
     </div>
   </section>
 
   <section class="case-body-section alt">
     <div class="wrap">
-      <h2>The approach</h2>
-      <p class="case-lead">Comparing raw averages between adopters and non-adopters would have answered the wrong question, so I treated it as a natural experiment instead.</p>
-      <dl class="case-body">
-        <dt>Matched panel</dt>
-        <dd>Built a matched comparison group of non-adopters on pre-period spend, vertical, account tenure and prior measurement maturity, using propensity scoring across 14 covariates.</dd>
-        <dt>Pre-trend validation</dt>
-        <dd>Checked 8 weeks of pre-adoption data to confirm adopters and non-adopters were moving in parallel before the feature shipped &mdash; a difference-in-differences design only holds if that&rsquo;s true.</dd>
-        <dt>Placebo test</dt>
-        <dd>Reran the entire design against a fake, pre-adoption &ldquo;placebo&rdquo; date to confirm no effect appeared where none should have.</dd>
-      </dl>
-      <svg class="viz-line-chart" data-viz viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
-        <line class="viz-gridline" x1="200" y1="8" x2="200" y2="150"/>
-        <line class="viz-gridline" x1="0" y1="140" x2="400" y2="140"/>
-        <path class="viz-path viz-path-muted" d="M0,112 C60,110 130,108 200,106 C260,104 330,100 400,96"/>
-        <path class="viz-path viz-path-accent" d="M0,112 C60,110 130,108 200,106 C260,92 330,64 400,38"/>
-        <circle class="viz-dot viz-dot-muted" cx="400" cy="96" r="5"/>
-        <circle class="viz-dot" cx="400" cy="38" r="5"/>
-      </svg>
-      <div class="viz-legend">
-        <span><span class="viz-legend-swatch" style="color:var(--accent)"></span>Adopters</span>
-        <span><span class="viz-legend-swatch" style="color:var(--ink-soft)"></span>Matched non-adopters</span>
+      <h2 class="reveal">The approach</h2>
+      <div class="split-layout">
+        <div class="split-text">
+          <p class="case-lead">Comparing raw averages between adopters and non-adopters would have answered the wrong question, so I treated it as a natural experiment instead.</p>
+          <dl class="case-body">
+            <dt>Matched panel</dt>
+            <dd>Built a matched comparison group of non-adopters on pre-period spend, vertical, account tenure and prior measurement maturity, using propensity scoring across 14 covariates.</dd>
+            <dt>Pre-trend validation</dt>
+            <dd>Checked 8 weeks of pre-adoption data to confirm adopters and non-adopters were moving in parallel before the feature shipped &mdash; a difference-in-differences design only holds if that&rsquo;s true.</dd>
+            <dt>Placebo test</dt>
+            <dd>Reran the entire design against a fake, pre-adoption &ldquo;placebo&rdquo; date to confirm no effect appeared where none should have.</dd>
+          </dl>
+        </div>
+        <div class="split-visual">
+          <svg class="viz-line-chart" data-viz viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+            <text class="viz-chart-title" x="0" y="14">O&amp;O Ad Revenue Index</text>
+            <line class="viz-gridline" x1="200" y1="22" x2="200" y2="140"/>
+            <line class="viz-gridline" x1="0" y1="140" x2="400" y2="140"/>
+            <path class="viz-path viz-path-muted" d="M0,112 C60,110 130,108 200,106 C260,104 330,100 400,96"/>
+            <path class="viz-path viz-path-accent" d="M0,112 C60,110 130,108 200,106 C260,92 330,64 400,38"/>
+            <circle class="viz-dot viz-dot-muted" cx="400" cy="96" r="5"/>
+            <circle class="viz-dot" cx="400" cy="38" r="5"/>
+            <text class="viz-dot-label" x="386" y="28" text-anchor="end">122</text>
+            <text class="viz-dot-label viz-dot-label-muted" x="386" y="118" text-anchor="end">104</text>
+            <text class="viz-axis-label" x="4" y="153" text-anchor="start">Pre-period</text>
+            <text class="viz-axis-label" x="200" y="153" text-anchor="middle">Feature ships</text>
+            <text class="viz-axis-label" x="396" y="153" text-anchor="end">Post-period</text>
+          </svg>
+          <div class="viz-legend">
+            <span><span class="viz-legend-swatch" style="color:var(--accent)"></span>Adopters</span>
+            <span><span class="viz-legend-swatch" style="color:var(--ink-soft)"></span>Matched non-adopters</span>
+          </div>
+          <p class="viz-caption">Vertical line marks the week the measurement feature shipped</p>
+        </div>
       </div>
-      <p class="viz-caption">Dashed vertical line marks the week the measurement feature shipped</p>
     </div>
   </section>
 
   <section class="case-body-section">
     <div class="wrap">
-      <h2>The result</h2>
+      <h2 class="reveal">The result</h2>
       <div class="case-result-grid">
         <div class="case-stat"><span>22%</span><p>lift in O&amp;O ad revenue, net of the matched comparison group</p></div>
         <div class="case-stat"><span>8%</span><p>increase in Share of Wallet among adopters</p></div>
@@ -121,7 +134,7 @@
 
   <section class="case-body-section alt">
     <div class="wrap">
-      <h2>What the placebo test taught me</h2>
+      <h2 class="reveal">What the placebo test taught me</h2>
       <p class="case-lead">The hardest part wasn&rsquo;t the econometrics, it was resisting the urge to ship the headline number before the placebo test came back clean. An early read on the raw comparison looked like a 30%+ lift &mdash; closer scrutiny showed a third of that was pre-existing momentum in the adopter cohort. Waiting the extra week for the falsification test to clear meant the number leadership eventually saw was one that held up in a budget conversation, not just on a slide.</p>
       <div class="pills">
         <span class="pill">Difference-in-Differences</span><span class="pill">Propensity Score Matching</span><span class="pill">BigQuery SQL</span><span class="pill">Python</span><span class="pill">Statistical Modeling</span>

@@ -52,6 +52,7 @@
   </section>
 
   <section class="case-hero">
+    <div class="case-hero-blob" style="--blob:#8a4fbf" aria-hidden="true"></div>
     <div class="wrap">
       <p class="case-tag">Experimentation &middot; PharmEasy</p>
       <h1>Turning Ad-Hoc Analysis Into a Self-Serve Platform</h1>
@@ -75,39 +76,47 @@
 
   <section class="case-body-section">
     <div class="wrap">
-      <h2>The challenge</h2>
+      <h2 class="reveal">The challenge</h2>
       <p class="case-lead">Every product change that touched search or ads went through the same bottleneck: a manual request to the analytics team, a bespoke query, a few days&rsquo; wait, and a result that usually couldn&rsquo;t be reused for the next question. Product teams were making rollout decisions on gut feel because the data took longer to arrive than the decision window.</p>
     </div>
   </section>
 
   <section class="case-body-section alt">
     <div class="wrap">
-      <h2>The approach</h2>
-      <p class="case-lead">The fix wasn&rsquo;t answering questions faster &mdash; it was removing the analyst from the loop for the questions that didn&rsquo;t need one.</p>
-      <dl class="case-body">
-        <dt>Self-serve A/B platform</dt>
-        <dd>Built an internal experimentation platform so product managers could configure, launch and read out standard A/B tests without filing a ticket.</dd>
-        <dt>Search ads tracking</dt>
-        <dd>Built a parallel tracking layer for search-ads inventory and relevance, so ad and organic search changes could be evaluated on the same footing.</dd>
-        <dt>Query optimization</dt>
-        <dd>Rebuilt the underlying data pipelines for cost and speed, cutting query compute cost by roughly 30% alongside the AWS savings already realized elsewhere.</dd>
-      </dl>
-      <div class="viz-shrink-wrap" data-viz>
-        <div class="viz-shrink-track">
-          <div class="viz-shrink-bar" style="--full:100%; --target:20%"></div>
+      <h2 class="reveal">The approach</h2>
+      <div class="split-layout">
+        <div class="split-text">
+          <p class="case-lead">The fix wasn&rsquo;t answering questions faster &mdash; it was removing the analyst from the loop for the questions that didn&rsquo;t need one.</p>
+          <dl class="case-body">
+            <dt>Self-serve A/B platform</dt>
+            <dd>Built an internal experimentation platform so product managers could configure, launch and read out standard A/B tests without filing a ticket.</dd>
+            <dt>Search ads tracking</dt>
+            <dd>Built a parallel tracking layer for search-ads inventory and relevance, so ad and organic search changes could be evaluated on the same footing.</dd>
+            <dt>Query optimization</dt>
+            <dd>Rebuilt the underlying data pipelines for cost and speed, cutting query compute cost by roughly 30% alongside the AWS savings already realized elsewhere.</dd>
+          </dl>
         </div>
-        <div class="viz-shrink-meta">
-          <span>Analysis turnaround time</span>
-          <span><span class="viz-counter" data-from="12" data-to="2.4" data-decimals="1" data-suffix=" days">12.0 days</span></span>
+        <div class="split-visual">
+          <div class="viz-shrink-wrap" data-viz>
+            <p class="viz-caption" style="margin:0 0 14px; text-transform:uppercase; font-weight:700; color:var(--ink-soft);">Analysis Turnaround Time</p>
+            <div class="viz-shrink-scale"><span>0 days</span><span>12 days</span></div>
+            <div class="viz-shrink-track">
+              <div class="viz-shrink-bar" style="--full:100%; --target:20%"></div>
+            </div>
+            <div class="viz-shrink-meta">
+              <span>Before: 12.0 days</span>
+              <span><span class="viz-counter" data-from="12" data-to="2.4" data-decimals="1" data-suffix=" days">12.0 days</span></span>
+            </div>
+          </div>
+          <p class="viz-caption">Median time from request to readout, before vs. after the self-serve platform</p>
         </div>
       </div>
-      <p class="viz-caption">Median time from request to readout, before vs. after the self-serve platform</p>
     </div>
   </section>
 
   <section class="case-body-section">
     <div class="wrap">
-      <h2>The result</h2>
+      <h2 class="reveal">The result</h2>
       <div class="case-result-grid">
         <div class="case-stat"><span>80%</span><p>reduction in analysis turnaround time</p></div>
         <div class="case-stat"><span>90%</span><p>reduction in ad-hoc analytics requests</p></div>
@@ -118,7 +127,7 @@
 
   <section class="case-body-section alt">
     <div class="wrap">
-      <h2>Self-serve only works if the numbers are trustworthy</h2>
+      <h2 class="reveal">Self-serve only works if the numbers are trustworthy</h2>
       <p class="case-lead">The platform&rsquo;s adoption curve was flat for the first month &mdash; not because PMs didn&rsquo;t want it, but because the first few self-serve reads didn&rsquo;t match what analysts had historically reported for similar tests, and trust had to be rebuilt query by query. The fix wasn&rsquo;t more features, it was a week spent reconciling every metric definition against the old manual process before anyone touched the self-serve version again.</p>
       <div class="pills">
         <span class="pill">A/B Testing</span><span class="pill">Experimentation Platforms</span><span class="pill">SQL</span><span class="pill">AWS</span><span class="pill">Query Optimization</span>

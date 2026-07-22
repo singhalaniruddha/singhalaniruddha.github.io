@@ -52,6 +52,7 @@
   </section>
 
   <section class="case-hero">
+    <div class="case-hero-blob" style="--blob:#1c5c4a" aria-hidden="true"></div>
     <div class="wrap">
       <p class="case-tag">Ranking &amp; Search &middot; Freelance Engagement</p>
       <h1>Redesigning Ranking for a Two-Sided Marketplace Under Time Pressure</h1>
@@ -75,50 +76,56 @@
 
   <section class="case-body-section">
     <div class="wrap">
-      <h2>The challenge</h2>
+      <h2 class="reveal">The challenge</h2>
       <p class="case-lead">The existing ranking logic matched riders to the nearest available driver, full stop &mdash; which maximized short-term match rate but was quietly punishing drivers who took slightly longer trips or worked less-central zones. Driver-side churn was climbing, and the client suspected ranking but couldn&rsquo;t prove it before their next fundraising update.</p>
     </div>
   </section>
 
   <section class="case-body-section alt">
     <div class="wrap">
-      <h2>The approach</h2>
-      <p class="case-lead">Three weeks, fixed scope: diagnose, reweight, and get a testable answer &mdash; not a research project.</p>
-      <dl class="case-body">
-        <dt>Diagnosis</dt>
-        <dd>Isolated ranking &mdash; not pricing or incentives &mdash; as the likely driver-churn lever, using a difference-in-differences comparison across zones with different ranking configurations.</dd>
-        <dt>Objective reweighting</dt>
-        <dd>Added a driver-retention proxy signal to the ranking objective alongside rider-side ETA, instead of optimizing for ETA alone.</dd>
-        <dt>Fast validation</dt>
-        <dd>Designed and shipped the change as a live A/B test within the three-week engagement window, so the client had a read before their board update, not just a hypothesis.</dd>
-      </dl>
-      <div class="viz-bars-row">
-        <div class="viz-bars-col">
-          <h4>Driver retention (index, weekly)</h4>
-          <div class="viz-bars" data-viz aria-hidden="true">
-            <div class="viz-bar" style="--h:88%; --d:0s"></div>
-            <div class="viz-bar" style="--h:91%; --d:0.08s"></div>
-            <div class="viz-bar" style="--h:95%; --d:0.16s"></div>
-            <div class="viz-bar viz-accent" style="--h:100%; --d:0.24s"></div>
-          </div>
+      <h2 class="reveal">The approach</h2>
+      <div class="split-layout split-reverse">
+        <div class="split-text">
+          <p class="case-lead">Three weeks, fixed scope: diagnose, reweight, and get a testable answer &mdash; not a research project.</p>
+          <dl class="case-body">
+            <dt>Diagnosis</dt>
+            <dd>Isolated ranking &mdash; not pricing or incentives &mdash; as the likely driver-churn lever, using a difference-in-differences comparison across zones with different ranking configurations.</dd>
+            <dt>Objective reweighting</dt>
+            <dd>Added a driver-retention proxy signal to the ranking objective alongside rider-side ETA, instead of optimizing for ETA alone.</dd>
+            <dt>Fast validation</dt>
+            <dd>Designed and shipped the change as a live A/B test within the three-week engagement window, so the client had a read before their board update, not just a hypothesis.</dd>
+          </dl>
         </div>
-        <div class="viz-bars-col">
-          <h4>Rider wait time (index, weekly)</h4>
-          <div class="viz-bars" data-viz aria-hidden="true">
-            <div class="viz-bar viz-accent" style="--h:100%; --d:0s"></div>
-            <div class="viz-bar" style="--h:99%; --d:0.08s"></div>
-            <div class="viz-bar" style="--h:98%; --d:0.16s"></div>
-            <div class="viz-bar" style="--h:98%; --d:0.24s"></div>
+        <div class="split-visual">
+          <div class="viz-bars-row">
+            <div class="viz-bars-col">
+              <h4>Driver retention (weekly)</h4>
+              <div class="viz-bars" data-viz aria-hidden="true">
+                <div class="viz-bar-col"><span class="viz-bar-val">100</span><div class="viz-bar" style="--h:88%; --d:0s"></div><span class="viz-bar-lbl">W1</span></div>
+                <div class="viz-bar-col"><span class="viz-bar-val">103</span><div class="viz-bar" style="--h:91%; --d:0.08s"></div><span class="viz-bar-lbl">W2</span></div>
+                <div class="viz-bar-col"><span class="viz-bar-val">105</span><div class="viz-bar" style="--h:95%; --d:0.16s"></div><span class="viz-bar-lbl">W3</span></div>
+                <div class="viz-bar-col"><span class="viz-bar-val">106</span><div class="viz-bar viz-accent" style="--h:100%; --d:0.24s"></div><span class="viz-bar-lbl">W4</span></div>
+              </div>
+            </div>
+            <div class="viz-bars-col">
+              <h4>Rider wait time (weekly)</h4>
+              <div class="viz-bars" data-viz aria-hidden="true">
+                <div class="viz-bar-col"><span class="viz-bar-val">100</span><div class="viz-bar viz-accent" style="--h:100%; --d:0s"></div><span class="viz-bar-lbl">W1</span></div>
+                <div class="viz-bar-col"><span class="viz-bar-val">99</span><div class="viz-bar" style="--h:99%; --d:0.08s"></div><span class="viz-bar-lbl">W2</span></div>
+                <div class="viz-bar-col"><span class="viz-bar-val">98</span><div class="viz-bar" style="--h:98%; --d:0.16s"></div><span class="viz-bar-lbl">W3</span></div>
+                <div class="viz-bar-col"><span class="viz-bar-val">98</span><div class="viz-bar" style="--h:98%; --d:0.24s"></div><span class="viz-bar-lbl">W4</span></div>
+              </div>
+            </div>
           </div>
+          <p class="viz-caption">Both series indexed to their own starting week within the 3-week engagement</p>
         </div>
       </div>
-      <p class="viz-caption">Both series indexed to their own starting week within the 3-week engagement</p>
     </div>
   </section>
 
   <section class="case-body-section">
     <div class="wrap">
-      <h2>The result</h2>
+      <h2 class="reveal">The result</h2>
       <div class="case-result-grid">
         <div class="case-stat"><span>6%</span><p>increase in driver retention in the affected segment</p></div>
         <div class="case-stat"><span>2%</span><p>reduction in rider-side wait time despite the reweighting</p></div>
@@ -129,7 +136,7 @@
 
   <section class="case-body-section alt">
     <div class="wrap">
-      <h2>What the client said</h2>
+      <h2 class="reveal">What the client said</h2>
       <blockquote class="case-quote">
         &ldquo;We&rsquo;d been guessing at this for two quarters. Having a testable answer in three weeks changed the conversation with our board.&rdquo;
       </blockquote>

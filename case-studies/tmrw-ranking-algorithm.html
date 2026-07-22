@@ -52,6 +52,7 @@
   </section>
 
   <section class="case-hero">
+    <div class="case-hero-blob" style="--blob:#2b3a67" aria-hidden="true"></div>
     <div class="wrap">
       <p class="case-tag">Ranking &amp; Search &middot; TMRW</p>
       <h1>Making the First Session Count for New Users</h1>
@@ -75,38 +76,44 @@
 
   <section class="case-body-section">
     <div class="wrap">
-      <h2>The challenge</h2>
+      <h2 class="reveal">The challenge</h2>
       <p class="case-lead">The existing ranking model leaned almost entirely on historical engagement &mdash; clicks, saves, purchase history. That worked well for returning users and badly for new ones, who by definition had none of that signal yet. New users were seeing generic, catalog-wide popular-item rankings that had nothing to do with what brought them to the app in the first place, and first-session engagement showed it.</p>
     </div>
   </section>
 
   <section class="case-body-section alt">
     <div class="wrap">
-      <h2>The approach</h2>
-      <p class="case-lead">Fixing this meant designing for the absence of data, not working around it.</p>
-      <dl class="case-body">
-        <dt>Cold-start features</dt>
-        <dd>Built a ranking layer that substituted onboarding signals &mdash; referral source, first-tap category, device and locale &mdash; for the missing behavioral history, instead of falling back to global popularity.</dd>
-        <dt>Offline evaluation</dt>
-        <dd>Validated the new logic against a held-out slice of historical first sessions before it ever touched production traffic.</dd>
-        <dt>Cross-team buy-in</dt>
-        <dd>The model itself was the easy part &mdash; shipping it meant convincing platform, growth and merchandising engineering to each reprioritize a sprint, which took more selling than modeling.</dd>
-      </dl>
-      <div class="viz-bars" data-viz aria-hidden="true" style="height:180px">
-        <div class="viz-bar" style="--h:76%; --d:0s"></div>
-        <div class="viz-bar" style="--h:80%; --d:0.08s"></div>
-        <div class="viz-bar" style="--h:84%; --d:0.16s"></div>
-        <div class="viz-bar" style="--h:89%; --d:0.24s"></div>
-        <div class="viz-bar" style="--h:94%; --d:0.32s"></div>
-        <div class="viz-bar viz-accent" style="--h:100%; --d:0.4s"></div>
+      <h2 class="reveal">The approach</h2>
+      <div class="split-layout split-reverse">
+        <div class="split-text">
+          <p class="case-lead">Fixing this meant designing for the absence of data, not working around it.</p>
+          <dl class="case-body">
+            <dt>Cold-start features</dt>
+            <dd>Built a ranking layer that substituted onboarding signals &mdash; referral source, first-tap category, device and locale &mdash; for the missing behavioral history, instead of falling back to global popularity.</dd>
+            <dt>Offline evaluation</dt>
+            <dd>Validated the new logic against a held-out slice of historical first sessions before it ever touched production traffic.</dd>
+            <dt>Cross-team buy-in</dt>
+            <dd>The model itself was the easy part &mdash; shipping it meant convincing platform, growth and merchandising engineering to each reprioritize a sprint, which took more selling than modeling.</dd>
+          </dl>
+        </div>
+        <div class="split-visual">
+          <div class="viz-bars" data-viz aria-hidden="true" style="height:180px">
+            <div class="viz-bar-col"><span class="viz-bar-val">100</span><div class="viz-bar" style="--h:76%; --d:0s"></div><span class="viz-bar-lbl">W1</span></div>
+            <div class="viz-bar-col"><span class="viz-bar-val">106</span><div class="viz-bar" style="--h:80%; --d:0.08s"></div><span class="viz-bar-lbl">W2</span></div>
+            <div class="viz-bar-col"><span class="viz-bar-val">111</span><div class="viz-bar" style="--h:84%; --d:0.16s"></div><span class="viz-bar-lbl">W3</span></div>
+            <div class="viz-bar-col"><span class="viz-bar-val">118</span><div class="viz-bar" style="--h:89%; --d:0.24s"></div><span class="viz-bar-lbl">W4</span></div>
+            <div class="viz-bar-col"><span class="viz-bar-val">124</span><div class="viz-bar" style="--h:94%; --d:0.32s"></div><span class="viz-bar-lbl">W5</span></div>
+            <div class="viz-bar-col"><span class="viz-bar-val">132</span><div class="viz-bar viz-accent" style="--h:100%; --d:0.4s"></div><span class="viz-bar-lbl">W6</span></div>
+          </div>
+          <p class="viz-caption">New-user click-through rate index, 6 weeks after launch</p>
+        </div>
       </div>
-      <p class="viz-caption">New-user click-through rate index, 6 weeks after launch</p>
     </div>
   </section>
 
   <section class="case-body-section">
     <div class="wrap">
-      <h2>The result</h2>
+      <h2 class="reveal">The result</h2>
       <div class="case-result-grid">
         <div class="case-stat"><span>32%</span><p>increase in click-through rate for new users</p></div>
         <div class="case-stat"><span>1 quarter</span><p>to ship across all new-user cohorts</p></div>
@@ -117,7 +124,7 @@
 
   <section class="case-body-section alt">
     <div class="wrap">
-      <h2>The model was the easy part</h2>
+      <h2 class="reveal">The model was the easy part</h2>
       <p class="case-lead">Getting the ranking logic right took a few weeks. Getting three engineering teams to each carve out a sprint for something that wasn&rsquo;t on their roadmap took longer &mdash; the pitch that worked wasn&rsquo;t the CTR projection, it was showing each team what their own dashboards would look like if we didn&rsquo;t ship it.</p>
       <div class="pills">
         <span class="pill">Ranking Algorithms</span><span class="pill">Offline Evaluation</span><span class="pill">Python</span><span class="pill">A/B Testing</span><span class="pill">Stakeholder Management</span>

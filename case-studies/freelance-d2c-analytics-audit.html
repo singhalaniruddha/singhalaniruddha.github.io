@@ -52,6 +52,7 @@
   </section>
 
   <section class="case-hero">
+    <div class="case-hero-blob" style="--blob:#7a3b12" aria-hidden="true"></div>
     <div class="wrap">
       <p class="case-tag">Analytics Audit &middot; Freelance Engagement</p>
       <h1>A Two-Week Audit That Found Where the Funnel Was Actually Leaking</h1>
@@ -75,24 +76,30 @@
 
   <section class="case-body-section">
     <div class="wrap">
-      <h2>The challenge</h2>
+      <h2 class="reveal">The challenge</h2>
       <p class="case-lead">Fresh off a Series B, the client&rsquo;s growth team had accumulated 40+ dashboards across three different tools, built by different analysts at different times, with no shared definition of basic terms like &ldquo;active user&rdquo; or &ldquo;conversion.&rdquo; Nobody trusted the numbers enough to make a pricing call, and every meeting started with ten minutes arguing about whose dashboard was right.</p>
     </div>
   </section>
 
   <section class="case-body-section alt">
     <div class="wrap">
-      <h2>The approach</h2>
-      <p class="case-lead">A two-week fixed-scope audit, not an open-ended rebuild: find the disagreement, fix the definition, ship one shared view.</p>
-      <dl class="case-body">
-        <dt>Metric audit</dt>
-        <dd>Traced 12 core metrics back to their source tables and found 3 conflicting working definitions of &lsquo;active user&rsquo; in use across teams simultaneously.</dd>
-        <dt>Funnel rebuild</dt>
-        <dd>Rebuilt a single funnel model in Metabase as the one shared source of truth, with every metric&rsquo;s definition documented next to it.</dd>
-        <dt>Bug discovery</dt>
-        <dd>While reconciling mobile vs. web conversion numbers, found a tracking bug undercounting mobile conversions by roughly 9% &mdash; invisible until the definitions were aligned enough to compare like for like.</dd>
-      </dl>
-      <div class="viz-tiles" data-viz aria-hidden="true">
+      <h2 class="reveal">The approach</h2>
+      <div class="split-layout">
+        <div class="split-text">
+          <p class="case-lead">A two-week fixed-scope audit, not an open-ended rebuild: find the disagreement, fix the definition, ship one shared view.</p>
+          <dl class="case-body">
+            <dt>Metric audit</dt>
+            <dd>Traced 12 core metrics back to their source tables and found 3 conflicting working definitions of &lsquo;active user&rsquo; in use across teams simultaneously.</dd>
+            <dt>Funnel rebuild</dt>
+            <dd>Rebuilt a single funnel model in Metabase as the one shared source of truth, with every metric&rsquo;s definition documented next to it.</dd>
+            <dt>Bug discovery</dt>
+            <dd>While reconciling mobile vs. web conversion numbers, found a tracking bug undercounting mobile conversions by roughly 9% &mdash; invisible until the definitions were aligned enough to compare like for like.</dd>
+          </dl>
+        </div>
+        <div class="split-visual">
+      <div class="viz-tiles-frame">
+        <span class="viz-tiles-badge">41 &rarr; 6</span>
+        <div class="viz-tiles" data-viz aria-hidden="true">
         <div class="viz-tile" style="--d:0.0s"></div>
         <div class="viz-tile keep" style="--d:0.018s"></div>
         <div class="viz-tile" style="--d:0.036s"></div>
@@ -136,13 +143,16 @@
         <div class="viz-tile" style="--d:0.72s"></div>
         <div class="viz-tile" style="--d:0.738s"></div>
       </div>
+      </div>
       <p class="viz-caption">41 dashboards in active use before the audit &rarr; 6 highlighted, trusted views after</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="case-body-section">
     <div class="wrap">
-      <h2>The result</h2>
+      <h2 class="reveal">The result</h2>
       <div class="case-result-grid">
         <div class="case-stat"><span>40+ &rarr; 6</span><p>dashboards consolidated into trusted views</p></div>
         <div class="case-stat"><span>~9%</span><p>of mobile conversions found undercounted by a tracking bug</p></div>
@@ -153,7 +163,7 @@
 
   <section class="case-body-section alt">
     <div class="wrap">
-      <h2>What the client said</h2>
+      <h2 class="reveal">What the client said</h2>
       <blockquote class="case-quote">
         &ldquo;We finally have one number everyone in the room agrees on &mdash; that alone changed how fast we could make pricing calls.&rdquo;
       </blockquote>

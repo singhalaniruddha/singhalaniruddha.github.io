@@ -85,6 +85,9 @@ if (vizEls.length) {
       el.querySelectorAll('.viz-bar').forEach(bar => {
         bar.style.height = bar.style.getPropertyValue('--h');
       });
+      el.querySelectorAll('.viz-bar-val').forEach(val => {
+        val.style.opacity = '1';
+      });
     } else if (el.matches('.viz-tiles')) {
       el.querySelectorAll('.viz-tile').forEach(tile => {
         if (tile.classList.contains('keep')) {
@@ -102,7 +105,11 @@ if (vizEls.length) {
     } else if (el.matches('.viz-line-chart')) {
       el.querySelectorAll('.viz-path').forEach(p => { p.style.strokeDashoffset = '0'; });
       const dots = el.querySelectorAll('.viz-dot');
-      setTimeout(() => dots.forEach(d => { d.style.opacity = '1'; }), 1200);
+      const dotLabels = el.querySelectorAll('.viz-dot-label');
+      setTimeout(() => {
+        dots.forEach(d => { d.style.opacity = '1'; });
+        dotLabels.forEach(l => { l.style.opacity = '1'; });
+      }, 1200);
     }
   };
 
@@ -148,3 +155,20 @@ const vizCounterObserver = new IntersectionObserver((entries, obs) => {
 }, { threshold: 0.6 });
 
 vizCounters.forEach(el => vizCounterObserver.observe(el));
+
+// Generic fade-up reveal for section headers, cards and timeline entries
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+      obs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+revealEls.forEach((el, i) => {
+  el.style.transitionDelay = (i % 6) * 0.07 + 's';
+  revealObserver.observe(el);
+});
