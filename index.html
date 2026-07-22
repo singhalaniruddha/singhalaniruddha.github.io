@@ -22,6 +22,7 @@
     <nav class="nav-links">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
+      <a href="#case-studies">Case Studies</a>
       <a href="#impact">Impact</a>
       <a href="#skills">Skills</a>
       <a href="#consulting">Consulting</a>
@@ -34,6 +35,7 @@
   <nav class="nav-links-mobile" id="navMobile">
     <a href="#about">About</a>
     <a href="#experience">Experience</a>
+    <a href="#case-studies">Case Studies</a>
     <a href="#impact">Impact</a>
     <a href="#skills">Skills</a>
     <a href="#consulting">Consulting</a>
@@ -240,6 +242,111 @@
     </div>
   </section>
 
+  <!-- CASE STUDIES -->
+  <section class="section case-studies" id="case-studies">
+    <div class="wrap">
+      <p class="squiggle" aria-hidden="true">
+        <svg width="100" height="14" viewBox="0 0 100 14" fill="none"><path d="M1 7C6 2 11 2 16 7C21 12 26 12 31 7C36 2 41 2 46 7C51 12 56 12 61 7C66 2 71 2 76 7C81 12 86 12 91 7C93.5 4.5 96 3 99 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </p>
+      <h2>Case studies</h2>
+      <p class="about-lead">
+        A closer look at a few outcomes behind the timeline above &mdash; framed as
+        problem, approach and result, so you can judge the work rather than the job title.
+      </p>
+      <div class="case-grid">
+        <article class="case-card">
+          <p class="case-tag">Causal Inference &middot; Google</p>
+          <h3>Proving a measurement feature actually moved revenue</h3>
+          <dl class="case-body">
+            <dt>Problem</dt>
+            <dd>Leadership needed to know whether a new Campaign Manager 360 measurement feature drove incremental value, or just correlated with adoption.</dd>
+            <dt>Approach</dt>
+            <dd>Difference-in-differences design comparing adopters to a matched panel of non-adopters, with validated parallel pre-trends before attributing any lift.</dd>
+          </dl>
+          <div class="case-stat">
+            <span>22%</span>
+            <p>lift in O&amp;O ad revenue &middot; +8% Share of Wallet among adopters</p>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <p class="case-tag">Forecasting &middot; TMRW</p>
+          <h3>Cutting inventory risk across a fast-growing catalog</h3>
+          <dl class="case-body">
+            <dt>Problem</dt>
+            <dd>Manual, single-model forecasts were over- and under-stocking SKUs, tying up working capital across the fashion catalog.</dd>
+            <dt>Approach</dt>
+            <dd>Led implementation of a forecasting stack blending ARIMA, TimesFM and ensemble models across SKU-store combinations.</dd>
+          </dl>
+          <div class="case-stat">
+            <span>15%</span>
+            <p>reduction in Stock on Hand</p>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <p class="case-tag">Dynamic Pricing &middot; TMRW</p>
+          <h3>Pricing for revenue without bleeding margin</h3>
+          <dl class="case-body">
+            <dt>Problem</dt>
+            <dd>Rule-based pricing left revenue on the table, but optimizing for revenue alone risked eroding gross margin.</dd>
+            <dt>Approach</dt>
+            <dd>Built a multivariate, multi-objective dynamic pricing engine that balanced revenue and margin simultaneously, not sequentially.</dd>
+          </dl>
+          <div class="case-stat">
+            <span>7%</span>
+            <p>increase in revenue, gross margin held flat</p>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <p class="case-tag">Ranking &amp; Search &middot; TMRW</p>
+          <h3>Making the first session count for new users</h3>
+          <dl class="case-body">
+            <dt>Problem</dt>
+            <dd>Users without behavioral history saw generic, low-relevance rankings, hurting first-session engagement and conversion.</dd>
+            <dt>Approach</dt>
+            <dd>Engineered a new ranking algorithm and secured cross-team buy-in to ship it despite competing engineering priorities.</dd>
+          </dl>
+          <div class="case-stat">
+            <span>32%</span>
+            <p>increase in click-through rate for new users</p>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <p class="case-tag">Product Analytics &middot; PayTM</p>
+          <h3>Finding the retention lever no dashboard showed</h3>
+          <dl class="case-body">
+            <dt>Problem</dt>
+            <dd>A meaningful share of users dropped off before reaching long-term engagement milestones, and existing dashboards couldn&rsquo;t explain why.</dd>
+            <dt>Approach</dt>
+            <dd>Led the cross-functional Central Insights Team to diagnose the gap and proposed the &lsquo;UPI Mapper Initiative,&rsquo; securing leadership buy-in with data-backed presentations.</dd>
+          </dl>
+          <div class="case-stat">
+            <span>+4.3%</span>
+            <p>improvement in D90 retention</p>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <p class="case-tag">Experimentation &middot; PharmEasy</p>
+          <h3>Turning ad-hoc analysis into a self-serve platform</h3>
+          <dl class="case-body">
+            <dt>Problem</dt>
+            <dd>Ad-hoc analysis requests were bottlenecking product decisions, with no reliable way to test search and ad changes before full rollout.</dd>
+            <dt>Approach</dt>
+            <dd>Built an in-house A/B testing platform and a search ads tracking system to make experimentation and monetization analytics self-serve.</dd>
+          </dl>
+          <div class="case-stat">
+            <span>80%</span>
+            <p>reduction in analysis turnaround time</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- IMPACT -->
   <section class="impact" id="impact">
     <div class="wrap impact-grid">
@@ -269,9 +376,9 @@
       <h2>Skills</h2>
       <div class="skills-grid">
         <div class="skill-group">
-          <h4>Programming</h4>
+          <h4>Programming &amp; SQL</h4>
           <div class="pills">
-            <span class="pill">SQL</span><span class="pill">Python</span><span class="pill">Pandas</span><span class="pill">Scikit-learn</span><span class="pill">HiveQL</span><span class="pill">VBA</span>
+            <span class="pill">Python</span><span class="pill">Pandas</span><span class="pill">Scikit-learn</span><span class="pill">VBA</span><span class="pill">PostgreSQL</span><span class="pill">MySQL</span><span class="pill">HiveQL</span><span class="pill">Spark SQL</span><span class="pill">BigQuery SQL</span>
           </div>
         </div>
         <div class="skill-group">
@@ -281,9 +388,15 @@
           </div>
         </div>
         <div class="skill-group">
-          <h4>Analytics &amp; Visualization</h4>
+          <h4>BI &amp; Analytics Tools</h4>
           <div class="pills">
-            <span class="pill">Metabase</span><span class="pill">Airflow</span><span class="pill">CleverTap</span><span class="pill">BigQuery</span><span class="pill">Looker Studio</span>
+            <span class="pill">Metabase</span><span class="pill">Airflow</span><span class="pill">CleverTap</span><span class="pill">BigQuery</span><span class="pill">Looker Studio</span><span class="pill">Looker</span><span class="pill">Tableau</span><span class="pill">Power BI</span><span class="pill">Mode Analytics</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>AI &amp; Agentic Workflows</h4>
+          <div class="pills">
+            <span class="pill">LLM Agents &amp; Tool Use</span><span class="pill">Prompt Engineering</span><span class="pill">RAG Pipelines</span><span class="pill">Claude Code / Agent SDKs</span><span class="pill">LangChain</span><span class="pill">Vector Search</span>
           </div>
         </div>
         <div class="skill-group skill-group-wide">

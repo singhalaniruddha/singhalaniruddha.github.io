@@ -444,6 +444,84 @@ a { color: inherit; }
   padding-top: 10px;
 }
 
+/* CASE STUDIES */
+.case-studies { background: var(--cream-2); }
+
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.case-card {
+  background: #fffdf9;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.case-tag {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.case-card h3 {
+  font-size: 1.1rem;
+  line-height: 1.35;
+  margin: 0 0 6px;
+}
+
+.case-body {
+  margin: 0;
+}
+
+.case-body dt {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+
+.case-body dt:first-child { margin-top: 4px; }
+
+.case-body dd {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.case-stat {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 18px;
+}
+
+.case-stat span {
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.case-stat p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
 /* IMPACT */
 .impact {
   background: var(--ink);
@@ -709,6 +787,7 @@ a { color: inherit; }
   .impact-grid { grid-template-columns: 1fr 1fr; row-gap: 40px; }
   .consulting-process { grid-template-columns: 1fr 1fr; }
   .card-grid.consulting-grid { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
