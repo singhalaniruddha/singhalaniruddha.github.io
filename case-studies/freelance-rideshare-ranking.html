@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redesigning Ranking for a Two-Sided Marketplace — Aniruddha Singhal</title>
+<meta name="description" content="Case study: an anonymized freelance engagement fixing a ranking algorithm for a regional ride-hailing marketplace.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23c1440e%22/><text x=%2250%22 y=%2268%22 font-size=%2255%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>AS</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="noise" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="../index.html#top" class="logo">as<span class="dot">.</span></a>
+    <nav class="nav-links">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#case-studies">Case Studies</a>
+      <a href="../index.html#impact">Impact</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#consulting">Consulting</a>
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="nav-links-mobile" id="navMobile">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#case-studies">Case Studies</a>
+    <a href="../index.html#impact">Impact</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#consulting">Consulting</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="case-crumb">
+    <div class="wrap">
+      <a href="../index.html#case-studies" class="back-link">&larr; All case studies</a>
+    </div>
+  </section>
+
+  <section class="case-hero">
+    <div class="wrap">
+      <p class="case-tag">Ranking &amp; Search &middot; Freelance Engagement</p>
+      <h1>Redesigning Ranking for a Two-Sided Marketplace Under Time Pressure</h1>
+      <p class="case-hero-sub">A three-week freelance engagement to fix a ranking algorithm that was optimizing for the wrong side of the marketplace.</p>
+      <div class="case-meta">
+        <div class="case-meta-item"><h4>Role</h4><p>Independent Consultant</p></div>
+        <div class="case-meta-item"><h4>Client</h4><p>Regional ride-hailing marketplace (name withheld under NDA)</p></div>
+        <div class="case-meta-item"><h4>Format</h4><p>Freelance, fixed-scope</p></div>
+        <div class="case-meta-item"><h4>Duration</h4><p>3 weeks</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-hero-stats">
+    <div class="wrap">
+      <div class="case-hero-stat"><span>6%</span><p>increase in driver retention</p></div>
+      <div class="case-hero-stat"><span>2%</span><p>reduction in rider wait time</p></div>
+      <div class="case-hero-stat"><span>3 weeks</span><p>from kickoff to a shipped A/B test</p></div>
+    </div>
+  </section>
+
+  <section class="case-body-section">
+    <div class="wrap">
+      <h2>The challenge</h2>
+      <p class="case-lead">The existing ranking logic matched riders to the nearest available driver, full stop &mdash; which maximized short-term match rate but was quietly punishing drivers who took slightly longer trips or worked less-central zones. Driver-side churn was climbing, and the client suspected ranking but couldn&rsquo;t prove it before their next fundraising update.</p>
+    </div>
+  </section>
+
+  <section class="case-body-section alt">
+    <div class="wrap">
+      <h2>The approach</h2>
+      <p class="case-lead">Three weeks, fixed scope: diagnose, reweight, and get a testable answer &mdash; not a research project.</p>
+      <dl class="case-body">
+        <dt>Diagnosis</dt>
+        <dd>Isolated ranking &mdash; not pricing or incentives &mdash; as the likely driver-churn lever, using a difference-in-differences comparison across zones with different ranking configurations.</dd>
+        <dt>Objective reweighting</dt>
+        <dd>Added a driver-retention proxy signal to the ranking objective alongside rider-side ETA, instead of optimizing for ETA alone.</dd>
+        <dt>Fast validation</dt>
+        <dd>Designed and shipped the change as a live A/B test within the three-week engagement window, so the client had a read before their board update, not just a hypothesis.</dd>
+      </dl>
+      <div class="mini-chart" aria-hidden="true">
+        <div class="mini-chart-col">
+          <div class="mini-chart-bar" style="height:92%"></div>
+          <p class="mini-chart-val">Index 100</p>
+          <p class="mini-chart-label">Before</p>
+        </div>
+        <div class="mini-chart-col">
+          <div class="mini-chart-bar mini-chart-bar-accent" style="height:100%"></div>
+          <p class="mini-chart-val">Index 106</p>
+          <p class="mini-chart-label">After</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body-section">
+    <div class="wrap">
+      <h2>The result</h2>
+      <div class="case-result-grid">
+        <div class="case-stat"><span>6%</span><p>increase in driver retention in the affected segment</p></div>
+        <div class="case-stat"><span>2%</span><p>reduction in rider-side wait time despite the reweighting</p></div>
+        <div class="case-stat"><span>Live A/B</span><p>shipped within the engagement window</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body-section alt">
+    <div class="wrap">
+      <h2>What the client said</h2>
+      <blockquote class="case-quote">
+        &ldquo;We&rsquo;d been guessing at this for two quarters. Having a testable answer in three weeks changed the conversation with our board.&rdquo;
+      </blockquote>
+      <p class="case-quote-attr">&mdash; Co-founder &amp; Head of Ops, regional ride-hailing marketplace (name withheld under NDA)</p>
+      <div class="pills">
+        <span class="pill">Ranking Algorithms</span><span class="pill">Causal Inference (DiD)</span><span class="pill">A/B Testing</span><span class="pill">Marketplace Analytics</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body-section">
+    <div class="wrap">
+      <div class="case-nav-footer">
+        <a href="../index.html#case-studies" class="case-nav-title">&larr; All case studies</a>
+        <div class="case-nav-next">
+          <span class="case-nav-label">Next case study</span>
+          <a href="google-causal-measurement.html" class="case-nav-title">Google &mdash; Causal Impact of a Measurement Feature &#8599;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-top">
+    <blockquote>
+      &ldquo;In God we trust; all others must bring data.&rdquo;
+      <cite>&mdash; W. Edwards Deming</cite>
+    </blockquote>
+    <span class="footer-logo" aria-hidden="true">as.</span>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; 2026 Aniruddha Singhal</p>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/singhalaniruddha" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+      <a href="https://github.com/singhalaniruddha" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

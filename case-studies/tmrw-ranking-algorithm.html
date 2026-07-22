@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Making the First Session Count for New Users — Aniruddha Singhal</title>
+<meta name="description" content="Case study: engineering a ranking algorithm for cold-start users at TMRW, and getting three teams to ship it.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23c1440e%22/><text x=%2250%22 y=%2268%22 font-size=%2255%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>AS</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="noise" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="../index.html#top" class="logo">as<span class="dot">.</span></a>
+    <nav class="nav-links">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#case-studies">Case Studies</a>
+      <a href="../index.html#impact">Impact</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#consulting">Consulting</a>
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="nav-links-mobile" id="navMobile">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#case-studies">Case Studies</a>
+    <a href="../index.html#impact">Impact</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#consulting">Consulting</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="case-crumb">
+    <div class="wrap">
+      <a href="../index.html#case-studies" class="back-link">&larr; All case studies</a>
+    </div>
+  </section>
+
+  <section class="case-hero">
+    <div class="wrap">
+      <p class="case-tag">Ranking &amp; Search &middot; TMRW</p>
+      <h1>Making the First Session Count for New Users</h1>
+      <p class="case-hero-sub">Engineering a ranking algorithm for users with no behavioral history, and getting three competing engineering roadmaps to ship it anyway.</p>
+      <div class="case-meta">
+        <div class="case-meta-item"><h4>Role</h4><p>Lead, Analytics</p></div>
+        <div class="case-meta-item"><h4>Client</h4><p>TMRW &mdash; Aditya Birla Digital Fashion Ventures</p></div>
+        <div class="case-meta-item"><h4>Format</h4><p>Full-time, in-house</p></div>
+        <div class="case-meta-item"><h4>Duration</h4><p>~10 weeks</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-hero-stats">
+    <div class="wrap">
+      <div class="case-hero-stat"><span>32%</span><p>increase in new-user CTR</p></div>
+      <div class="case-hero-stat"><span>0</span><p>behavioral signals available at first session</p></div>
+      <div class="case-hero-stat"><span>3</span><p>engineering teams aligned to ship it</p></div>
+    </div>
+  </section>
+
+  <section class="case-body-section">
+    <div class="wrap">
+      <h2>The challenge</h2>
+      <p class="case-lead">The existing ranking model leaned almost entirely on historical engagement &mdash; clicks, saves, purchase history. That worked well for returning users and badly for new ones, who by definition had none of that signal yet. New users were seeing generic, catalog-wide popular-item rankings that had nothing to do with what brought them to the app in the first place, and first-session engagement showed it.</p>
+    </div>
+  </section>
+
+  <section class="case-body-section alt">
+    <div class="wrap">
+      <h2>The approach</h2>
+      <p class="case-lead">Fixing this meant designing for the absence of data, not working around it.</p>
+      <dl class="case-body">
+        <dt>Cold-start features</dt>
+        <dd>Built a ranking layer that substituted onboarding signals &mdash; referral source, first-tap category, device and locale &mdash; for the missing behavioral history, instead of falling back to global popularity.</dd>
+        <dt>Offline evaluation</dt>
+        <dd>Validated the new logic against a held-out slice of historical first sessions before it ever touched production traffic.</dd>
+        <dt>Cross-team buy-in</dt>
+        <dd>The model itself was the easy part &mdash; shipping it meant convincing platform, growth and merchandising engineering to each reprioritize a sprint, which took more selling than modeling.</dd>
+      </dl>
+      <div class="mini-chart" aria-hidden="true">
+        <div class="mini-chart-col">
+          <div class="mini-chart-bar" style="height:76%"></div>
+          <p class="mini-chart-val">Index 100</p>
+          <p class="mini-chart-label">Before</p>
+        </div>
+        <div class="mini-chart-col">
+          <div class="mini-chart-bar mini-chart-bar-accent" style="height:100%"></div>
+          <p class="mini-chart-val">Index 132</p>
+          <p class="mini-chart-label">After</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body-section">
+    <div class="wrap">
+      <h2>The result</h2>
+      <div class="case-result-grid">
+        <div class="case-stat"><span>32%</span><p>increase in click-through rate for new users</p></div>
+        <div class="case-stat"><span>1 quarter</span><p>to ship across all new-user cohorts</p></div>
+        <div class="case-stat"><span>0%</span><p>measurable regression in returning-user CTR</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body-section alt">
+    <div class="wrap">
+      <h2>The model was the easy part</h2>
+      <p class="case-lead">Getting the ranking logic right took a few weeks. Getting three engineering teams to each carve out a sprint for something that wasn&rsquo;t on their roadmap took longer &mdash; the pitch that worked wasn&rsquo;t the CTR projection, it was showing each team what their own dashboards would look like if we didn&rsquo;t ship it.</p>
+      <div class="pills">
+        <span class="pill">Ranking Algorithms</span><span class="pill">Offline Evaluation</span><span class="pill">Python</span><span class="pill">A/B Testing</span><span class="pill">Stakeholder Management</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body-section">
+    <div class="wrap">
+      <div class="case-nav-footer">
+        <a href="../index.html#case-studies" class="case-nav-title">&larr; All case studies</a>
+        <div class="case-nav-next">
+          <span class="case-nav-label">Next case study</span>
+          <a href="paytm-retention.html" class="case-nav-title">PayTM &mdash; UPI Mapper Retention &#8599;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-top">
+    <blockquote>
+      &ldquo;In God we trust; all others must bring data.&rdquo;
+      <cite>&mdash; W. Edwards Deming</cite>
+    </blockquote>
+    <span class="footer-logo" aria-hidden="true">as.</span>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; 2026 Aniruddha Singhal</p>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/singhalaniruddha" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+      <a href="https://github.com/singhalaniruddha" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

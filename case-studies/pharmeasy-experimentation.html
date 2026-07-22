@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turning Ad-Hoc Analysis Into a Self-Serve Platform — Aniruddha Singhal</title>
+<meta name="description" content="Case study: building the A/B testing and search-ads tracking infrastructure at PharmEasy.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23c1440e%22/><text x=%2250%22 y=%2268%22 font-size=%2255%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>AS</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="noise" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="../index.html#top" class="logo">as<span class="dot">.</span></a>
+    <nav class="nav-links">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#case-studies">Case Studies</a>
+      <a href="../index.html#impact">Impact</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#consulting">Consulting</a>
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="nav-links-mobile" id="navMobile">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#case-studies">Case Studies</a>
+    <a href="../index.html#impact">Impact</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#consulting">Consulting</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="case-crumb">
+    <div class="wrap">
+      <a href="../index.html#case-studies" class="back-link">&larr; All case studies</a>
+    </div>
+  </section>
+
+  <section class="case-hero">
+    <div class="wrap">
+      <p class="case-tag">Experimentation &middot; PharmEasy</p>
+      <h1>Turning Ad-Hoc Analysis Into a Self-Serve Platform</h1>
+      <p class="case-hero-sub">Building the A/B testing and search-ads tracking infrastructure that let product teams stop waiting on analysts for every decision.</p>
+      <div class="case-meta">
+        <div class="case-meta-item"><h4>Role</h4><p>Business Analyst &rarr; Senior Business Analyst</p></div>
+        <div class="case-meta-item"><h4>Client</h4><p>PharmEasy</p></div>
+        <div class="case-meta-item"><h4>Format</h4><p>Full-time, in-house</p></div>
+        <div class="case-meta-item"><h4>Duration</h4><p>~2.7 years</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-hero-stats">
+    <div class="wrap">
+      <div class="case-hero-stat"><span>80%</span><p>reduction in analysis turnaround time</p></div>
+      <div class="case-hero-stat"><span>90%</span><p>reduction in ad-hoc requests</p></div>
+      <div class="case-hero-stat"><span>15%</span><p>improvement in Search-to-Add-to-Cart</p></div>
+    </div>
+  </section>
+
+  <section class="case-body-section">
+    <div class="wrap">
+      <h2>The challenge</h2>
+      <p class="case-lead">Every product change that touched search or ads went through the same bottleneck: a manual request to the analytics team, a bespoke query, a few days&rsquo; wait, and a result that usually couldn&rsquo;t be reused for the next question. Product teams were making rollout decisions on gut feel because the data took longer to arrive than the decision window.</p>
+    </div>
+  </section>
+
+  <section class="case-body-section alt">
+    <div class="wrap">
+      <h2>The approach</h2>
+      <p class="case-lead">The fix wasn&rsquo;t answering questions faster &mdash; it was removing the analyst from the loop for the questions that didn&rsquo;t need one.</p>
+      <dl class="case-body">
+        <dt>Self-serve A/B platform</dt>
+        <dd>Built an internal experimentation platform so product managers could configure, launch and read out standard A/B tests without filing a ticket.</dd>
+        <dt>Search ads tracking</dt>
+        <dd>Built a parallel tracking layer for search-ads inventory and relevance, so ad and organic search changes could be evaluated on the same footing.</dd>
+        <dt>Query optimization</dt>
+        <dd>Rebuilt the underlying data pipelines for cost and speed, cutting query compute cost by roughly 30% alongside the AWS savings already realized elsewhere.</dd>
+      </dl>
+      <div class="mini-chart" aria-hidden="true">
+        <div class="mini-chart-col">
+          <div class="mini-chart-bar" style="height:100%"></div>
+          <p class="mini-chart-val">12 days</p>
+          <p class="mini-chart-label">Before</p>
+        </div>
+        <div class="mini-chart-col">
+          <div class="mini-chart-bar mini-chart-bar-accent" style="height:20%"></div>
+          <p class="mini-chart-val">2.4 days</p>
+          <p class="mini-chart-label">After</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body-section">
+    <div class="wrap">
+      <h2>The result</h2>
+      <div class="case-result-grid">
+        <div class="case-stat"><span>80%</span><p>reduction in analysis turnaround time</p></div>
+        <div class="case-stat"><span>90%</span><p>reduction in ad-hoc analytics requests</p></div>
+        <div class="case-stat"><span>15%</span><p>improvement in Search-to-Add-to-Cart (28% &rarr; 33%)</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body-section alt">
+    <div class="wrap">
+      <h2>Self-serve only works if the numbers are trustworthy</h2>
+      <p class="case-lead">The platform&rsquo;s adoption curve was flat for the first month &mdash; not because PMs didn&rsquo;t want it, but because the first few self-serve reads didn&rsquo;t match what analysts had historically reported for similar tests, and trust had to be rebuilt query by query. The fix wasn&rsquo;t more features, it was a week spent reconciling every metric definition against the old manual process before anyone touched the self-serve version again.</p>
+      <div class="pills">
+        <span class="pill">A/B Testing</span><span class="pill">Experimentation Platforms</span><span class="pill">SQL</span><span class="pill">AWS</span><span class="pill">Query Optimization</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body-section">
+    <div class="wrap">
+      <div class="case-nav-footer">
+        <a href="../index.html#case-studies" class="case-nav-title">&larr; All case studies</a>
+        <div class="case-nav-next">
+          <span class="case-nav-label">Next case study</span>
+          <a href="freelance-d2c-analytics-audit.html" class="case-nav-title">Freelance &mdash; D2C Analytics Audit &#8599;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-top">
+    <blockquote>
+      &ldquo;In God we trust; all others must bring data.&rdquo;
+      <cite>&mdash; W. Edwards Deming</cite>
+    </blockquote>
+    <span class="footer-logo" aria-hidden="true">as.</span>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; 2026 Aniruddha Singhal</p>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/singhalaniruddha" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+      <a href="https://github.com/singhalaniruddha" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

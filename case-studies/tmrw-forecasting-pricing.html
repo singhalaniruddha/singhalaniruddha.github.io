@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cutting Inventory Risk While Growing Revenue — Aniruddha Singhal</title>
+<meta name="description" content="Case study: rebuilding demand forecasting and dynamic pricing as one connected system at TMRW.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23c1440e%22/><text x=%2250%22 y=%2268%22 font-size=%2255%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>AS</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="noise" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="../index.html#top" class="logo">as<span class="dot">.</span></a>
+    <nav class="nav-links">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#case-studies">Case Studies</a>
+      <a href="../index.html#impact">Impact</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#consulting">Consulting</a>
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="nav-links-mobile" id="navMobile">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#case-studies">Case Studies</a>
+    <a href="../index.html#impact">Impact</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#consulting">Consulting</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="case-crumb">
+    <div class="wrap">
+      <a href="../index.html#case-studies" class="back-link">&larr; All case studies</a>
+    </div>
+  </section>
+
+  <section class="case-hero">
+    <div class="wrap">
+      <p class="case-tag">Forecasting &amp; Pricing &middot; TMRW</p>
+      <h1>Cutting Inventory Risk While Growing Revenue, at the Same Time</h1>
+      <p class="case-hero-sub">Rebuilding demand forecasting and dynamic pricing as one connected system instead of two teams pulling in different directions.</p>
+      <div class="case-meta">
+        <div class="case-meta-item"><h4>Role</h4><p>Lead &rarr; Manager, Analytics</p></div>
+        <div class="case-meta-item"><h4>Client</h4><p>TMRW &mdash; Aditya Birla Digital Fashion Ventures</p></div>
+        <div class="case-meta-item"><h4>Format</h4><p>Full-time, in-house</p></div>
+        <div class="case-meta-item"><h4>Duration</h4><p>~22 months</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-hero-stats">
+    <div class="wrap">
+      <div class="case-hero-stat"><span>15%</span><p>reduction in Stock on Hand</p></div>
+      <div class="case-hero-stat"><span>7%</span><p>increase in revenue</p></div>
+      <div class="case-hero-stat"><span>~40K</span><p>SKU-store combinations forecast nightly</p></div>
+    </div>
+  </section>
+
+  <section class="case-body-section">
+    <div class="wrap">
+      <h2>The challenge</h2>
+      <p class="case-lead">Merchandising forecast demand with a single ARIMA model per category, refreshed monthly. Pricing ran a separate set of manual markdown rules on a different cadence entirely. Neither team could see what the other was assuming, so a forecast miss in one place became a pricing scramble in the other &mdash; and working capital sat in the wrong SKUs while it happened.</p>
+    </div>
+  </section>
+
+  <section class="case-body-section alt">
+    <div class="wrap">
+      <h2>The approach</h2>
+      <p class="case-lead">Rather than patch either system in isolation, I rebuilt them as one pipeline with a shared source of truth for demand.</p>
+      <dl class="case-body">
+        <dt>Ensemble forecasting</dt>
+        <dd>Replaced the single ARIMA model with a stack blending ARIMA, TimesFM and a gradient-boosted ensemble, run at SKU-store granularity and refreshed nightly.</dd>
+        <dt>Multi-objective pricing</dt>
+        <dd>Fed those forecasts directly into a multivariate pricing engine that optimized revenue and gross margin jointly, re-solving twice weekly instead of on ad hoc markdown cycles.</dd>
+        <dt>Shared guardrails</dt>
+        <dd>Gave both teams the same constraint set &mdash; margin floor, inventory age, competitor price bands &mdash; so pricing decisions and inventory decisions stopped contradicting each other.</dd>
+      </dl>
+      <div class="mini-chart" aria-hidden="true">
+        <div class="mini-chart-col">
+          <div class="mini-chart-bar" style="height:92%"></div>
+          <p class="mini-chart-val">Index 100</p>
+          <p class="mini-chart-label">Before</p>
+        </div>
+        <div class="mini-chart-col">
+          <div class="mini-chart-bar mini-chart-bar-accent" style="height:78%"></div>
+          <p class="mini-chart-val">Index 85</p>
+          <p class="mini-chart-label">After</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body-section">
+    <div class="wrap">
+      <h2>The result</h2>
+      <div class="case-result-grid">
+        <div class="case-stat"><span>15%</span><p>reduction in Stock on Hand</p></div>
+        <div class="case-stat"><span>7%</span><p>increase in revenue</p></div>
+        <div class="case-stat"><span>&plusmn;0.2pp</span><p>gross margin drift &mdash; effectively flat</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body-section alt">
+    <div class="wrap">
+      <h2>Why shared guardrails mattered more than shared models</h2>
+      <p class="case-lead">The forecasting upgrade got the attention, but the bigger unlock was forcing merchandising and pricing to agree on the same constraints before either model ran. Once both teams were optimizing against the same margin floor, a lot of the friction in weekly planning meetings just stopped being a data problem.</p>
+      <div class="pills">
+        <span class="pill">ARIMA</span><span class="pill">TimesFM</span><span class="pill">Ensemble Modeling</span><span class="pill">Dynamic Pricing</span><span class="pill">Python</span><span class="pill">Airflow</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body-section">
+    <div class="wrap">
+      <div class="case-nav-footer">
+        <a href="../index.html#case-studies" class="case-nav-title">&larr; All case studies</a>
+        <div class="case-nav-next">
+          <span class="case-nav-label">Next case study</span>
+          <a href="tmrw-ranking-algorithm.html" class="case-nav-title">TMRW &mdash; Ranking Algorithm &#8599;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-top">
+    <blockquote>
+      &ldquo;In God we trust; all others must bring data.&rdquo;
+      <cite>&mdash; W. Edwards Deming</cite>
+    </blockquote>
+    <span class="footer-logo" aria-hidden="true">as.</span>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; 2026 Aniruddha Singhal</p>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/singhalaniruddha" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+      <a href="https://github.com/singhalaniruddha" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>
