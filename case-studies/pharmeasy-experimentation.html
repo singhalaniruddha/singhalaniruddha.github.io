@@ -92,18 +92,16 @@
         <dt>Query optimization</dt>
         <dd>Rebuilt the underlying data pipelines for cost and speed, cutting query compute cost by roughly 30% alongside the AWS savings already realized elsewhere.</dd>
       </dl>
-      <div class="mini-chart" aria-hidden="true">
-        <div class="mini-chart-col">
-          <div class="mini-chart-bar" style="height:100%"></div>
-          <p class="mini-chart-val">12 days</p>
-          <p class="mini-chart-label">Before</p>
+      <div class="viz-shrink-wrap" data-viz>
+        <div class="viz-shrink-track">
+          <div class="viz-shrink-bar" style="--full:100%; --target:20%"></div>
         </div>
-        <div class="mini-chart-col">
-          <div class="mini-chart-bar mini-chart-bar-accent" style="height:20%"></div>
-          <p class="mini-chart-val">2.4 days</p>
-          <p class="mini-chart-label">After</p>
+        <div class="viz-shrink-meta">
+          <span>Analysis turnaround time</span>
+          <span><span class="viz-counter" data-from="12" data-to="2.4" data-decimals="1" data-suffix=" days">12.0 days</span></span>
         </div>
       </div>
+      <p class="viz-caption">Median time from request to readout, before vs. after the self-serve platform</p>
     </div>
   </section>
 

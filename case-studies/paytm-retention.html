@@ -92,18 +92,18 @@
         <dt>The pitch</dt>
         <dd>Packaged the finding as the &lsquo;UPI Mapper Initiative&rsquo; &mdash; a proposal with affected user volume, the retention cost of doing nothing, and a scoped fix &mdash; rather than a generic &ldquo;retention is down&rdquo; deck.</dd>
       </dl>
-      <div class="mini-chart" aria-hidden="true">
-        <div class="mini-chart-col">
-          <div class="mini-chart-bar" style="height:74%"></div>
-          <p class="mini-chart-val">41.2%</p>
-          <p class="mini-chart-label">D90, before</p>
-        </div>
-        <div class="mini-chart-col">
-          <div class="mini-chart-bar mini-chart-bar-accent" style="height:82%"></div>
-          <p class="mini-chart-val">45.5%</p>
-          <p class="mini-chart-label">D90, after</p>
-        </div>
+      <svg class="viz-line-chart" data-viz viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+        <line class="viz-gridline" x1="0" y1="140" x2="400" y2="140"/>
+        <path class="viz-path viz-path-muted" d="M0,18 C60,45 130,80 200,100 C260,112 330,122 400,130"/>
+        <path class="viz-path viz-path-accent" d="M0,18 C60,45 130,80 200,100 C260,108 330,114 400,118"/>
+        <circle class="viz-dot viz-dot-muted" cx="400" cy="130" r="5"/>
+        <circle class="viz-dot" cx="400" cy="118" r="5"/>
+      </svg>
+      <div class="viz-legend">
+        <span><span class="viz-legend-swatch" style="color:var(--accent)"></span>After the fix</span>
+        <span><span class="viz-legend-swatch" style="color:var(--ink-soft)"></span>Before the fix</span>
       </div>
+      <p class="viz-caption">Retention curve from D1 to D90, affected cohort</p>
     </div>
   </section>
 

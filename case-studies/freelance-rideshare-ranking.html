@@ -92,18 +92,27 @@
         <dt>Fast validation</dt>
         <dd>Designed and shipped the change as a live A/B test within the three-week engagement window, so the client had a read before their board update, not just a hypothesis.</dd>
       </dl>
-      <div class="mini-chart" aria-hidden="true">
-        <div class="mini-chart-col">
-          <div class="mini-chart-bar" style="height:92%"></div>
-          <p class="mini-chart-val">Index 100</p>
-          <p class="mini-chart-label">Before</p>
+      <div class="viz-bars-row">
+        <div class="viz-bars-col">
+          <h4>Driver retention (index, weekly)</h4>
+          <div class="viz-bars" data-viz aria-hidden="true">
+            <div class="viz-bar" style="--h:88%; --d:0s"></div>
+            <div class="viz-bar" style="--h:91%; --d:0.08s"></div>
+            <div class="viz-bar" style="--h:95%; --d:0.16s"></div>
+            <div class="viz-bar viz-accent" style="--h:100%; --d:0.24s"></div>
+          </div>
         </div>
-        <div class="mini-chart-col">
-          <div class="mini-chart-bar mini-chart-bar-accent" style="height:100%"></div>
-          <p class="mini-chart-val">Index 106</p>
-          <p class="mini-chart-label">After</p>
+        <div class="viz-bars-col">
+          <h4>Rider wait time (index, weekly)</h4>
+          <div class="viz-bars" data-viz aria-hidden="true">
+            <div class="viz-bar viz-accent" style="--h:100%; --d:0s"></div>
+            <div class="viz-bar" style="--h:99%; --d:0.08s"></div>
+            <div class="viz-bar" style="--h:98%; --d:0.16s"></div>
+            <div class="viz-bar" style="--h:98%; --d:0.24s"></div>
+          </div>
         </div>
       </div>
+      <p class="viz-caption">Both series indexed to their own starting week within the 3-week engagement</p>
     </div>
   </section>
 

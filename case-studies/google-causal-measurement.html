@@ -92,18 +92,19 @@
         <dt>Placebo test</dt>
         <dd>Reran the entire design against a fake, pre-adoption &ldquo;placebo&rdquo; date to confirm no effect appeared where none should have.</dd>
       </dl>
-      <div class="mini-chart" aria-hidden="true">
-        <div class="mini-chart-col">
-          <div class="mini-chart-bar" style="height:71%"></div>
-          <p class="mini-chart-val">Index 100</p>
-          <p class="mini-chart-label">Pre-period baseline</p>
-        </div>
-        <div class="mini-chart-col">
-          <div class="mini-chart-bar mini-chart-bar-accent" style="height:87%"></div>
-          <p class="mini-chart-val">Index 122</p>
-          <p class="mini-chart-label">Post-period, adopters</p>
-        </div>
+      <svg class="viz-line-chart" data-viz viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+        <line class="viz-gridline" x1="200" y1="8" x2="200" y2="150"/>
+        <line class="viz-gridline" x1="0" y1="140" x2="400" y2="140"/>
+        <path class="viz-path viz-path-muted" d="M0,112 C60,110 130,108 200,106 C260,104 330,100 400,96"/>
+        <path class="viz-path viz-path-accent" d="M0,112 C60,110 130,108 200,106 C260,92 330,64 400,38"/>
+        <circle class="viz-dot viz-dot-muted" cx="400" cy="96" r="5"/>
+        <circle class="viz-dot" cx="400" cy="38" r="5"/>
+      </svg>
+      <div class="viz-legend">
+        <span><span class="viz-legend-swatch" style="color:var(--accent)"></span>Adopters</span>
+        <span><span class="viz-legend-swatch" style="color:var(--ink-soft)"></span>Matched non-adopters</span>
       </div>
+      <p class="viz-caption">Dashed vertical line marks the week the measurement feature shipped</p>
     </div>
   </section>
 

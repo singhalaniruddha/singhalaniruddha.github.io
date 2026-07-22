@@ -64,3 +64,87 @@ const observer = new IntersectionObserver((entries, obs) => {
 }, { threshold: 0.5 });
 
 statEls.forEach(el => observer.observe(el));
+
+// Scroll-triggered data visualizations (bar charts, line charts, shrink bars, tile grids)
+// Driven by direct inline-style writes rather than class toggling, so the
+// transition already declared in CSS for each element reliably kicks in.
+const vizEls = document.querySelectorAll('[data-viz]');
+if (vizEls.length) {
+  // Prime SVG line paths so they start fully "undrawn"
+  vizEls.forEach(el => {
+    if (!el.matches('.viz-line-chart')) return;
+    el.querySelectorAll('.viz-path').forEach(path => {
+      const len = path.getTotalLength();
+      path.style.strokeDasharray = String(len);
+      path.style.strokeDashoffset = String(len);
+    });
+  });
+
+  const revealViz = (el) => {
+    if (el.matches('.viz-bars')) {
+      el.querySelectorAll('.viz-bar').forEach(bar => {
+        bar.style.height = bar.style.getPropertyValue('--h');
+      });
+    } else if (el.matches('.viz-tiles')) {
+      el.querySelectorAll('.viz-tile').forEach(tile => {
+        if (tile.classList.contains('keep')) {
+          tile.style.opacity = '1';
+          tile.style.transform = 'scale(1.1)';
+          tile.style.background = 'var(--accent)';
+        } else {
+          tile.style.opacity = '0.08';
+          tile.style.transform = 'scale(0.78)';
+        }
+      });
+    } else if (el.matches('.viz-shrink-wrap')) {
+      const bar = el.querySelector('.viz-shrink-bar');
+      if (bar) bar.style.width = bar.style.getPropertyValue('--target');
+    } else if (el.matches('.viz-line-chart')) {
+      el.querySelectorAll('.viz-path').forEach(p => { p.style.strokeDashoffset = '0'; });
+      const dots = el.querySelectorAll('.viz-dot');
+      setTimeout(() => dots.forEach(d => { d.style.opacity = '1'; }), 1200);
+    }
+  };
+
+  const vizObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        revealViz(entry.target);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  vizEls.forEach(el => vizObserver.observe(el));
+}
+
+// Counting numbers embedded inside visualizations (supports decimals + counting down)
+const vizCounters = document.querySelectorAll('.viz-counter');
+const animateVizCounter = (el) => {
+  const from = parseFloat(el.dataset.from);
+  const to = parseFloat(el.dataset.to);
+  const decimals = parseInt(el.dataset.decimals || '0', 10);
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  const duration = 1100;
+  const start = performance.now();
+  const step = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const val = from + (to - from) * eased;
+    el.textContent = prefix + val.toFixed(decimals) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+
+const vizCounterObserver = new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateVizCounter(entry.target);
+      obs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.6 });
+
+vizCounters.forEach(el => vizCounterObserver.observe(el));
