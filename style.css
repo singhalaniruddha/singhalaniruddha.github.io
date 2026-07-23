@@ -46,7 +46,7 @@ a { color: inherit; }
   pointer-events: none;
   z-index: 999;
   opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABsSFBcUERsXFhceHBsgKEIrKCUlKFE6PTBCYFVlZF9VXVtqeJmBanGQc1tdhbWGkJ6jq62rZ4C8ybqmx5moq6T/2wBDARweHigjKE4rK06kbl1upKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKT/wAARCABAAEADASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAQACBP/EACsQAAIBAwMCBQQDAQAAAAAAAAERIQACMUFR8GGBEiJxkaEyYsHhQrHR8f/EABQBAQAAAAAAAAAAAAAAAAAAAAD/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwDlAZIkHDnmlCjIstmef7SZJKSE6oc1qygwzC/dAK4WkySsLp60nB8wOoO1FpWWQEYGabEQJfr/AJQLlo+GdqEoKh/y/K9akbtyeoMZokQiclbevvQNyHlyWJqIRRujfpw/NRhl2gPn5oM2hEHOYfegUzASKKGtRLYBYMGeRTcP46DfmwoRLMruhNBPIF06UMFWmBIKGKoJRtAB+3St+a3JINu2RQYJRPiQ0Ox70qZK3jHSpXAAIhgD1qLzdGfSgACS7R4j0/NJJOXEPegsk23Es7nnPh7PcAaZfagkQoOI0QiPmgeEXM5w3ilDxE3BMRJ7D4qgM5nfNBfV908FBGiBH3DmtTuIubSP9HnenB0zgR/VBK0ry5yj1oFw8pBUOq0haYlBGmIBlatFe3Sgm7gASiDFCCQkmD16Z5Nau8xOAoeuKAiSTECROvWgPpCKEQR/ykFIyAJJunmtUlDTVAhYmakc+0EEUEAbZPh61Bgs3Y11PI9qGDCA0bxpUEXIL0X6oEQSUB0w6jk3EgnLQdAgl6FDWrZFb9etAlYIJolwPNvEkcFJBAhFbenerENAwyCOfug//9k=");
 }
 
 /* ---------- NAV ---------- */
@@ -1498,6 +1498,10 @@ a { color: inherit; }
 @media (max-width: 640px) {
   .nav-links { display: none; }
   .nav-toggle { display: flex; }
+  .nav {
+    background: rgba(246, 239, 227, 0.96);
+    backdrop-filter: none;
+  }
   .nav-links-mobile.open { display: flex; }
   .skills-grid, .card-grid { grid-template-columns: 1fr; }
   .impact-grid { grid-template-columns: 1fr 1fr; }
